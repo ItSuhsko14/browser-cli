@@ -1,0 +1,22 @@
+{
+  "name": "browser-cli",
+  "version": "2.0.0",
+  "bin": {
+    "br-start": "./chrome.js",
+    "br-console": "./console.js",
+    "br-network": "./network.js",
+    "br-request": "./request.js",
+    "br-dom": "./dom.js",
+    "br-screenshot": "./screenshot.js",
+    "br-reset": "./reset.js",
+    "br-status": "./status.js",
+    "br-help": "./help.js"
+  },
+  "keywords": ["cli", "chrome", "cdp", "devtools", "debugging", "ai"],
+  "author": "",
+  "license": "ISC",
+  "description": "CLI tools for inspecting a running Chrome via CDP — console, network, DOM, screenshots. Built for AI-assisted frontend development.",
+  "dependencies": {
+    "playwright": "^1.59.1"
+  }
+}
