@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "description": "CLI tools for inspecting a running Chrome via CDP — console, network, DOM, screenshots. Built for AI-assisted frontend development.",
   "bin": {
-    "br-start": "./chrome.js",
-    "br-console": "./console.js",
-    "br-network": "./network.js",
-    "br-request": "./request.js",
-    "br-dom": "./dom.js",
-    "br-screenshot": "./screenshot.js",
-    "br-reset": "./reset.js",
-    "br-status": "./status.js",
-    "br-help": "./help.js"
+    "br-start": "chrome.js",
+    "br-console": "console.js",
+    "br-network": "network.js",
+    "br-request": "request.js",
+    "br-dom": "dom.js",
+    "br-screenshot": "screenshot.js",
+    "br-reset": "reset.js",
+    "br-status": "status.js",
+    "br-help": "help.js"
   },
   "scripts": {
     "test": "node --test test/"
