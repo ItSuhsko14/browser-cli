@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 
-const generalHelp = `browser-cli — inspect a running Chrome from the terminal
+const generalHelp = `browser-inspect-cli — inspect a running Chrome from the terminal
 
 Usage:
   br-start [url]                    Launch Chrome + capture daemon (clears the log)
   br-console [--tail N] [--errors]  Show console messages and page errors
-  br-network [--tail N]             List captured fetch/xhr requests with ids
+  br-network [--tail N] [--all]     List captured requests with ids (--all adds assets)
   br-request <id | url-pattern>     Full request/response details for one request
   br-dom [selector]                 Print page or element HTML
   br-screenshot [selector] [path]   Save a screenshot, prints the file path
@@ -17,7 +17,7 @@ Environment:
   BR_PORT          CDP port (default 9222)
   BR_CHROME_PATH   Path to the Chrome binary`;
 
-const aiInstructions = `## browser-cli — інспекція браузера під час розробки
+const aiInstructions = `## browser-inspect-cli — інспекція браузера під час розробки
 
 У дев-середовищі запущений Chrome з логуванням (\`br-start\`). Використовуй ці
 команди замість того, щоб просити користувача відкрити DevTools.
@@ -27,12 +27,12 @@ const aiInstructions = `## browser-cli — інспекція браузера �
 2. Відтвори сценарій: попроси користувача виконати дію в браузері,
    або перевір рендер через \`br-dom "<selector>"\` / \`br-screenshot\`.
 3. \`br-console --errors\` — перевір помилки JS (включно з uncaught).
-4. \`br-network\` — короткий список запитів виду \`#17 [POST] 500 /api/users\`.
+4. \`br-network\` — короткий список запитів виду \`#17 {fetch} [POST] 500 /api/users\`.
 5. \`br-request 17\` — повні headers і body конкретного запиту за його id.
 
 ### Команди
 - \`br-console [--tail N] [--errors]\` — консоль сторінки і необроблені винятки
-- \`br-network [--tail N]\` — список fetch/xhr запитів з id, статусом, тривалістю
+- \`br-network [--tail N] [--all]\` — список fetch/xhr запитів з id, статусом, тривалістю. \`--all\` додає картинки, скрипти, стилі, шрифти
 - \`br-request <id | url-pattern>\` — повні деталі запиту/відповіді
 - \`br-dom [selector]\` — HTML сторінки або елемента
 - \`br-screenshot [selector] [path]\` — друкує шлях до png; читай його через Read

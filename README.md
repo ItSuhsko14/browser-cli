@@ -1,4 +1,4 @@
-# browser-cli
+# browser-inspect-cli
 
 CLI tools for inspecting a running Chrome browser via Chrome DevTools Protocol (CDP). Capture console logs, network requests, DOM snapshots, and screenshots from the terminal — without opening DevTools.
 
@@ -6,14 +6,14 @@ Built for AI-assisted frontend development: a capture daemon logs everything tha
 
 ## How it works
 
-`br-start` launches Chrome with remote debugging and a background **capture daemon**. The daemon keeps a single CDP connection and writes every event — console messages, uncaught page errors, fetch/xhr requests with full bodies — to `~/.browser-cli/events.jsonl`.
+`br-start` launches Chrome with remote debugging and a background **capture daemon**. The daemon keeps a single CDP connection and writes every event — console messages, uncaught page errors, and network requests with full bodies — to `~/.browser-cli/events.jsonl`.
 
 All read commands (`br-console`, `br-network`, `br-request`) just read that log, so they always show what happened **since `br-start`**, not only what happens while the command is running.
 
 ## Getting started
 
 ```bash
-npm install -g browser-cli
+npm install -g browser-inspect-cli
 br-start http://localhost:5173
 ```
 
@@ -46,15 +46,19 @@ Shows captured console messages, uncaught page errors, and daemon errors. Object
 
 `--errors` filters to errors and warnings only.
 
-### `br-network [--tail N]`
+### `br-network [--tail N] [--all]`
 
-Short list of all captured fetch/xhr requests, each with an id:
+Short list of captured requests, each with an id and resource type:
 
 ```
-[12:03:45] #16 [GET] 200 /api/users (134ms)
-[12:03:46] #17 [POST] 200 /graphql → GetUsers (89ms)
-[12:03:47] #18 [GET] FAILED(net::ERR_CONNECTION_REFUSED) /api/health (12ms)
+[12:03:45] #16 {fetch} [GET] 200 /api/users (134ms)
+[12:03:46] #17 {xhr} [POST] 200 /graphql → GetUsers (89ms)
+[12:03:47] #18 {fetch} [GET] FAILED(net::ERR_CONNECTION_REFUSED) /api/health (12ms)
+
+(42 asset requests hidden, use --all to show them)
 ```
+
+By default only `fetch` and `xhr` requests are listed — that is almost always what you care about, and it keeps the output small. The daemon captures *every* request though, so `--all` adds images, scripts, stylesheets, fonts and documents. Use it to catch a 404 on an asset or a slow font.
 
 GraphQL requests show their `operationName`. Failed requests (CORS, network errors) are included.
 
@@ -113,4 +117,5 @@ The commands are designed to keep output small: tail limits, truncated bodies, s
 
 - The daemon attaches when `br-start` runs — events from pages loaded before that are not captured. Just reload the page after `br-start`.
 - Response bodies are truncated to 4 KB; binary and event-stream bodies are skipped.
+- Every request is captured, so a long session on an asset-heavy page grows the event log. `br-reset` clears it.
 - New browser contexts (e.g. incognito windows opened later) are not auto-attached; regular new tabs are.

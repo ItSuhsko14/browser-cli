@@ -13,6 +13,9 @@
     "br-status": "./status.js",
     "br-help": "./help.js"
   },
+  "scripts": {
+    "test": "node --test test/"
+  },
   "files": [
     "chrome.js",
     "console.js",
@@ -27,6 +30,8 @@
     "config.js",
     "events.js",
     "get-page.js",
+    "network-format.js",
+    "request-format.js",
     "README.md",
     "LICENSE"
   ],

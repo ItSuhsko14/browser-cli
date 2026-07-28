@@ -1,25 +1,6 @@
 #!/usr/bin/env node
 const { readEvents, getTailCount, formatTime } = require('./events');
-
-const MAX_URL_LENGTH = 120;
-
-const shortenUrl = url => {
-  try {
-    const parsed = new URL(url);
-    const pathWithQuery = parsed.pathname + parsed.search;
-    return pathWithQuery.length > MAX_URL_LENGTH ? pathWithQuery.slice(0, MAX_URL_LENGTH) + '…' : pathWithQuery;
-  } catch {
-    return url;
-  }
-};
-
-const formatEntry = event => {
-  const status = event.failure ? `FAILED(${event.failure})` : event.status;
-  const operation = event.graphqlOperation ? ` → ${event.graphqlOperation}` : '';
-  const duration = event.durationMs != null ? ` (${event.durationMs}ms)` : '';
-  const type = event.resourceType ? ` {${event.resourceType}}` : '';
-  return `[${formatTime(event.ts)}] #${event.id}${type} [${event.method}] ${status} ${shortenUrl(event.url)}${operation}${duration}`;
-};
+const { formatEntry, selectNetworkEvents } = require('./network-format');
 
 function main() {
   const events = readEvents();
@@ -28,20 +9,25 @@ function main() {
     return;
   }
 
-  const entries = events
-    .filter(event => event.type === 'network')
-    .sort((firstEntry, secondEntry) => firstEntry.id - secondEntry.id);
+  const includeAllResourceTypes = process.argv.includes('--all');
+  const entries = selectNetworkEvents(events, { includeAllResourceTypes });
   const shown = entries.slice(-getTailCount());
 
   if (shown.length === 0) {
-    console.log('No network requests captured yet.');
+    const hint = includeAllResourceTypes ? '' : ' Use --all to include images, scripts and other assets.';
+    console.log(`No network requests captured yet.${hint}`);
     return;
   }
 
   if (entries.length > shown.length) {
     console.log(`(showing last ${shown.length} of ${entries.length} requests, use --tail N for more)\n`);
   }
-  shown.forEach(event => console.log(formatEntry(event)));
+  shown.forEach(event => console.log(formatEntry(event, formatTime)));
+
+  if (!includeAllResourceTypes) {
+    const assetCount = selectNetworkEvents(events, { includeAllResourceTypes: true }).length - entries.length;
+    if (assetCount > 0) console.log(`\n(${assetCount} asset requests hidden, use --all to show them)`);
+  }
   console.log('\nUse br-request <id> for full request/response details.');
 }
 
