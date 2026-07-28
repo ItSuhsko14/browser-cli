@@ -89,8 +89,6 @@ function attachToPage(page) {
   });
 
   page.on('request', request => {
-    const resourceType = request.resourceType();
-    if (resourceType !== 'fetch' && resourceType !== 'xhr') return;
     requestCounter += 1;
     trackedRequests.set(request, { id: requestCounter, startedAt: Date.now() });
   });
@@ -105,6 +103,7 @@ function attachToPage(page) {
     writeEvent({
       type: 'network',
       id: tracked.id,
+      resourceType: request.resourceType(),
       method: request.method(),
       status: response.status(),
       url: request.url(),
@@ -125,6 +124,7 @@ function attachToPage(page) {
     writeEvent({
       type: 'network',
       id: tracked.id,
+      resourceType: request.resourceType(),
       method: request.method(),
       status: null,
       url: request.url(),

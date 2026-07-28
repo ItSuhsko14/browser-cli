@@ -17,7 +17,8 @@ const formatEntry = event => {
   const status = event.failure ? `FAILED(${event.failure})` : event.status;
   const operation = event.graphqlOperation ? ` → ${event.graphqlOperation}` : '';
   const duration = event.durationMs != null ? ` (${event.durationMs}ms)` : '';
-  return `[${formatTime(event.ts)}] #${event.id} [${event.method}] ${status} ${shortenUrl(event.url)}${operation}${duration}`;
+  const type = event.resourceType ? ` {${event.resourceType}}` : '';
+  return `[${formatTime(event.ts)}] #${event.id}${type} [${event.method}] ${status} ${shortenUrl(event.url)}${operation}${duration}`;
 };
 
 function main() {
