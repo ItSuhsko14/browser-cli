@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const fs = require('fs');
 const { cdpUrl, eventsFile, pidFile, ensureDataDir } = require('./config');
 

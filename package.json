@@ -1,6 +1,7 @@
 {
-  "name": "browser-cli",
-  "version": "2.0.0",
+  "name": "browser-inspect-cli",
+  "version": "1.0.0",
+  "description": "CLI tools for inspecting a running Chrome via CDP — console, network, DOM, screenshots. Built for AI-assisted frontend development.",
   "bin": {
     "br-start": "./chrome.js",
     "br-console": "./console.js",
@@ -12,11 +13,55 @@
     "br-status": "./status.js",
     "br-help": "./help.js"
   },
-  "keywords": ["cli", "chrome", "cdp", "devtools", "debugging", "ai"],
-  "author": "",
-  "license": "ISC",
-  "description": "CLI tools for inspecting a running Chrome via CDP — console, network, DOM, screenshots. Built for AI-assisted frontend development.",
+  "files": [
+    "chrome.js",
+    "console.js",
+    "network.js",
+    "request.js",
+    "dom.js",
+    "screenshot.js",
+    "reset.js",
+    "status.js",
+    "help.js",
+    "daemon.js",
+    "config.js",
+    "events.js",
+    "get-page.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "cli",
+    "chrome",
+    "cdp",
+    "devtools",
+    "debugging",
+    "console",
+    "network",
+    "screenshot",
+    "ai",
+    "claude",
+    "agent"
+  ],
+  "author": "Andriy Sushko <itsushkoandriy@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ItSuhsko14/browser-cli.git"
+  },
+  "homepage": "https://github.com/ItSuhsko14/browser-cli#readme",
+  "bugs": {
+    "url": "https://github.com/ItSuhsko14/browser-cli/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
   "dependencies": {
-    "playwright": "^1.59.1"
+    "playwright-core": "^1.62.0"
   }
 }

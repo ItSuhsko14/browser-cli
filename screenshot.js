@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { chromium } = require('playwright');
+const { chromium } = require('playwright-core');
 const path = require('path');
 const { getPage } = require('./get-page');
 const { cdpUrl } = require('./config');
