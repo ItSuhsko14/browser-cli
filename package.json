@@ -1,5 +1,5 @@
 {
-  "name": "browser-inspect-cli",
+  "name": "@Itsuhsko14/browser-inspect-cli",
   "version": "1.0.0",
   "description": "CLI tools for inspecting a running Chrome via CDP — console, network, DOM, screenshots. Built for AI-assisted frontend development.",
   "bin": {
