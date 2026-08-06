@@ -8,6 +8,7 @@ Usage:
   br-network [--tail N] [--all]     List captured requests with ids (--all adds assets)
   br-request <id | url-pattern>     Full request/response details for one request
   br-dom [selector]                 Print page or element HTML
+  br-eval "<expression>"            Evaluate JS in the active tab and print the result
   br-screenshot [selector] [path]   Save a screenshot, prints the file path
   br-reset                          Clear the event log
   br-status                         Show Chrome / daemon / event log status
@@ -35,6 +36,7 @@ const aiInstructions = `## browser-inspect-cli — інспекція брауз
 - \`br-network [--tail N] [--all]\` — список fetch/xhr запитів з id, статусом, тривалістю. \`--all\` додає картинки, скрипти, стилі, шрифти
 - \`br-request <id | url-pattern>\` — повні деталі запиту/відповіді
 - \`br-dom [selector]\` — HTML сторінки або елемента
+- \`br-eval "<expression>"\` — виконує JS у активній вкладці. Перевіряй computed styles, React state, DOM counts, localStorage без скріншотів: \`br-eval "getComputedStyle(document.querySelector('#hero')).color"\`, \`br-eval "document.querySelectorAll('img').length"\`, \`br-eval "localStorage.getItem('token') ? 'auth' : 'guest'"\`
 - \`br-screenshot [selector] [path]\` — друкує шлях до png; читай його через Read
 - \`br-reset\` — очистити накопичені логи
 - \`br-status\` — діагностика, якщо команди повертають порожньо
