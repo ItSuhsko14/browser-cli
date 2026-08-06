@@ -21,8 +21,10 @@ Then, at any point:
 
 ```bash
 br-network            # what requests were made?
+br-network --errors   # only failed + 4xx/5xx
 br-request 17         # full details of request #17
 br-console --errors   # any JS errors?
+br-eval "document.querySelectorAll('img').length"  # query live page state
 br-screenshot         # what does the page look like?
 ```
 
@@ -46,11 +48,11 @@ Shows captured console messages, uncaught page errors, and daemon errors. Object
 
 `--errors` filters to errors and warnings only.
 
-### `br-network [--tail N] [--all]`
+### `br-network [--tail N] [--all] [--errors]`
 
 Short list of captured requests, each with an id and resource type:
 
-```
+```bash
 [12:03:45] #16 {fetch} [GET] 200 /api/users (134ms)
 [12:03:46] #17 {xhr} [POST] 200 /graphql → GetUsers (89ms)
 [12:03:47] #18 {fetch} [GET] FAILED(net::ERR_CONNECTION_REFUSED) /api/health (12ms)
@@ -60,7 +62,29 @@ Short list of captured requests, each with an id and resource type:
 
 By default only `fetch` and `xhr` requests are listed — that is almost always what you care about, and it keeps the output small. The daemon captures *every* request though, so `--all` adds images, scripts, stylesheets, fonts and documents. Use it to catch a 404 on an asset or a slow font.
 
+`--errors` filters to failed requests and HTTP 4xx/5xx responses only:
+
+```bash
+br-network --errors
+[12:03:47] #18 {fetch} [GET] FAILED(net::ERR_CONNECTION_REFUSED) /api/health (12ms)
+[12:03:49] #21 {xhr} [POST] 500 /api/checkout (45ms)
+```
+
 GraphQL requests show their `operationName`. Failed requests (CORS, network errors) are included.
+
+### `br-eval "<expression>"`
+
+Evaluates a JavaScript expression in the active tab and prints the result. Use it to query live page state without screenshots:
+
+```bash
+br-eval "document.title"
+br-eval "getComputedStyle(document.querySelector('#hero')).color"
+br-eval "document.querySelectorAll('img').length"
+br-eval "localStorage.getItem('token') ? 'auth' : 'guest'"
+br-eval "JSON.stringify({w: innerWidth, h: innerHeight})"
+```
+
+String results print as-is; objects/arrays/numbers/booleans are JSON-formatted. Use `--json` to force JSON output even for strings.
 
 ### `br-request <id | url-pattern>`
 
@@ -103,6 +127,7 @@ Add the output of `br-help --ai` to your frontend project's `CLAUDE.md` (or equi
 2. Reproduce the scenario (or ask the user to)
 3. `br-console --errors` / `br-network` — scan for problems
 4. `br-request <id>` — drill into a specific request
+5. `br-eval "..."` — verify fixes by querying live state (computed styles, element counts, framework state)
 
 The commands are designed to keep output small: tail limits, truncated bodies, short URL paths, and an id-based list → detail pattern instead of dumping everything.
 
@@ -119,3 +144,17 @@ The commands are designed to keep output small: tail limits, truncated bodies, s
 - Response bodies are truncated to 4 KB; binary and event-stream bodies are skipped.
 - Every request is captured, so a long session on an asset-heavy page grows the event log. `br-reset` clears it.
 - New browser contexts (e.g. incognito windows opened later) are not auto-attached; regular new tabs are.
+
+## Installation
+
+**npm** (recommended):
+```bash
+npm install -g @Itsuhsko14/browser-inspect-cli
+```
+
+**GitHub Packages**:
+```bash
+npm install -g @Itsuhsko14/browser-inspect-cli --registry=https://npm.pkg.github.com
+```
+
+Releases are automated via [release-please](https://github.com/google-github-actions/release-please-action): conventional commits on `main` trigger a Release PR; merging it publishes to both npm and GitHub Packages.
