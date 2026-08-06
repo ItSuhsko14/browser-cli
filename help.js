@@ -5,7 +5,7 @@ const generalHelp = `browser-inspect-cli — inspect a running Chrome from the t
 Usage:
   br-start [url]                    Launch Chrome + capture daemon (clears the log)
   br-console [--tail N] [--errors]  Show console messages and page errors
-  br-network [--tail N] [--all]     List captured requests with ids (--all adds assets)
+  br-network [--tail N] [--all] [--errors]     List captured requests with ids (--all adds assets, --errors shows only failed + 4xx/5xx)
   br-request <id | url-pattern>     Full request/response details for one request
   br-dom [selector]                 Print page or element HTML
   br-screenshot [selector] [path]   Save a screenshot, prints the file path
@@ -32,7 +32,7 @@ const aiInstructions = `## browser-inspect-cli — інспекція брауз
 
 ### Команди
 - \`br-console [--tail N] [--errors]\` — консоль сторінки і необроблені винятки
-- \`br-network [--tail N] [--all]\` — список fetch/xhr запитів з id, статусом, тривалістю. \`--all\` додає картинки, скрипти, стилі, шрифти
+- \`br-network [--tail N] [--all] [--errors]\` — список fetch/xhr запитів з id, статусом, тривалістю. \`--all\` додає картинки, скрипти, стилі, шрифти. \`--errors\` показує лише failed + 4xx/5xx
 - \`br-request <id | url-pattern>\` — повні деталі запиту/відповіді
 - \`br-dom [selector]\` — HTML сторінки або елемента
 - \`br-screenshot [selector] [path]\` — друкує шлях до png; читай його через Read
