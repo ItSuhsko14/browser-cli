@@ -1,0 +1,25 @@
+name: release-please
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: google-github-actions/release-please-action@v4
+        with:
+          release-type: node
+          package-name: browser-inspect-cli
+          manifest: .release-please-manifest.json
+          default-branch: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target-branch: main
+          changelog-types: '[{"type":"feat","section":"Features"},{"type":"fix","section":"Bug Fixes"},{"type":"docs","section":"Documentation"},{"type":"refactor","section":"Refactoring"},{"type":"chore","section":"Chores"}]'
