@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { shortenUrl, isApiRequest, formatEntry, selectNetworkEvents } = require('../network-format');
+const { shortenUrl, isApiRequest, isFailedRequest, formatEntry, selectNetworkEvents } = require('../network-format');
 
 const stubFormatTime = () => '12:03:45';
 
@@ -77,6 +77,28 @@ test.describe('formatEntry', () => {
   });
 });
 
+test.describe('isFailedRequest', () => {
+  test('flags network failures', () => {
+    assert.strictEqual(isFailedRequest({ failure: 'net::ERR_CONNECTION_REFUSED' }), true);
+  });
+
+  test('flags 4xx and 5xx responses', () => {
+    assert.strictEqual(isFailedRequest({ status: 400 }), true);
+    assert.strictEqual(isFailedRequest({ status: 404 }), true);
+    assert.strictEqual(isFailedRequest({ status: 500 }), true);
+    assert.strictEqual(isFailedRequest({ status: 503 }), true);
+  });
+
+  test('does not flag successful requests', () => {
+    assert.strictEqual(isFailedRequest({ status: 200 }), false);
+    assert.strictEqual(isFailedRequest({ status: 301 }), false);
+  });
+
+  test('does not flag pending requests (null status, no failure)', () => {
+    assert.strictEqual(isFailedRequest({ status: null }), false);
+  });
+});
+
 test.describe('selectNetworkEvents', () => {
   test('drops non-network events and sorts by id', () => {
     const events = [
@@ -110,5 +132,29 @@ test.describe('selectNetworkEvents', () => {
     const result = selectNetworkEvents(events, { includeAllResourceTypes: true });
 
     assert.strictEqual(result.length, 2);
+  });
+
+  test('shows only failed requests when errorsOnly is true', () => {
+    const events = [
+      networkEvent({ id: 1, status: 200 }),
+      networkEvent({ id: 2, status: 500 }),
+      networkEvent({ id: 3, status: 404 }),
+      networkEvent({ id: 4, failure: 'net::ERR_CONNECTION_REFUSED', status: null }),
+    ];
+
+    const result = selectNetworkEvents(events, { includeAllResourceTypes: false, errorsOnly: true });
+
+    assert.deepStrictEqual(
+      result.map(entry => entry.id),
+      [2, 3, 4],
+    );
+  });
+
+  test('errorsOnly defaults to false when not passed', () => {
+    const events = [networkEvent({ id: 1, status: 200 })];
+
+    const result = selectNetworkEvents(events, { includeAllResourceTypes: false });
+
+    assert.strictEqual(result.length, 1);
   });
 });

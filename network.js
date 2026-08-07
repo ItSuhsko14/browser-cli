@@ -10,12 +10,15 @@ function main() {
   }
 
   const includeAllResourceTypes = process.argv.includes('--all');
-  const entries = selectNetworkEvents(events, { includeAllResourceTypes });
+  const errorsOnly = process.argv.includes('--errors');
+  const entries = selectNetworkEvents(events, { includeAllResourceTypes, errorsOnly });
   const shown = entries.slice(-getTailCount());
 
   if (shown.length === 0) {
-    const hint = includeAllResourceTypes ? '' : ' Use --all to include images, scripts and other assets.';
-    console.log(`No network requests captured yet.${hint}`);
+    const hints = [];
+    if (!includeAllResourceTypes) hints.push('Use --all to include images, scripts and other assets.');
+    if (errorsOnly) hints.push('Run br-network without --errors to see all requests.');
+    console.log(`No network requests captured.${hints.length ? ' ' + hints.join(' ') : ''}`);
     return;
   }
 
