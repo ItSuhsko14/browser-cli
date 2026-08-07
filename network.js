@@ -18,7 +18,7 @@ function main() {
     const hints = [];
     if (!includeAllResourceTypes) hints.push('Use --all to include images, scripts and other assets.');
     if (errorsOnly) hints.push('Run br-network without --errors to see all requests.');
-    console.log(`No network requests captured.${hints.length ? ' ' + hints.join(' ') : ''}`);
+    console.log(`No network requests captured yet.${hints.length ? ' ' + hints.join(' ') : ''}`);
     return;
   }
 

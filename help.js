@@ -5,7 +5,9 @@ const generalHelp = `browser-inspect-cli — inspect a running Chrome from the t
 Usage:
   br-start [url]                    Launch Chrome + capture daemon (clears the log)
   br-console [--tail N] [--errors]  Show console messages and page errors
-  br-network [--tail N] [--all] [--errors]     List captured requests with ids (--all adds assets, --errors shows only failed + 4xx/5xx)
+  br-network [--tail N] [--all] [--errors]
+                                    List captured requests with ids
+                                    (--all adds assets, --errors only failed + 4xx/5xx)
   br-request <id | url-pattern>     Full request/response details for one request
   br-dom [selector]                 Print page or element HTML
   br-screenshot [selector] [path]   Save a screenshot, prints the file path
